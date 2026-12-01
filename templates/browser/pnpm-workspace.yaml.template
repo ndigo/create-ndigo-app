@@ -1,0 +1,7 @@
+# pnpm 12 refuses unknown install scripts unless they are decided here.
+# esbuild and tsx build native binaries used by the dev loop; @scarf/scarf is
+# telemetry pulled in by the OpenAPI UI dependency, so deny it explicitly.
+allowBuilds:
+  '@scarf/scarf': false
+  esbuild: true
+  tsx: true

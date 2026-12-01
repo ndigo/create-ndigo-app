@@ -4,6 +4,7 @@ import { lowerDecorators } from './scripts/vite-plugin-lower-decorators.mjs';
 export default defineConfig({
     plugins: [lowerDecorators()],
     test: {
+        server: { deps: { inline: [/@ndigo\//] } },
         environment: 'node',
         include: ['test/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
         exclude: ['**/node_modules/**', '**/dist/**', '**/lib/**', '**/coverage/**', '**/e2e/**'],
