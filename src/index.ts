@@ -336,20 +336,10 @@ Options:
         return 1;
     }
 
-    if (isNonEmpty(targetDir) && parsed.force) {
-        const forbidden =
-            targetDir === '/' ||
-            targetDir === resolve(process.env.HOME ?? '/') ||
-            targetDir.includes(`${sep}node_modules`) ||
-            targetDir.endsWith('.git');
-        if (forbidden) {
-            console.error(`create-ndigo-app: refusing to overwrite protected path: ${targetDir}`);
-            return 1;
-        }
-        rmSync(targetDir, { recursive: true, force: true });
-    }
-    mkdirSync(targetDir, { recursive: true });
-
+    // Resolve the plan before touching the target: when the target is the
+    // current project, `node_modules` (and this running package) live inside
+    // it, so deleting the directory to honor `--force` would remove the
+    // templates the plan is about to read.
     const vars = templateVars({
         name,
         kind,
@@ -362,9 +352,34 @@ Options:
         agents,
         ui,
     });
+    let plan: PlannedFile[];
     try {
-        const plan: PlannedFile[] = planTemplate(kind, vars);
+        plan = planTemplate(kind, vars);
         if (ui) plan.push(...planUiPointer());
+    } catch (error) {
+        console.error(`create-ndigo-app: ${(error as Error).message}`);
+        return 1;
+    }
+
+    if (isNonEmpty(targetDir) && parsed.force) {
+        const forbidden =
+            targetDir === '/' ||
+            targetDir === resolve(process.env.HOME ?? '/') ||
+            targetDir.includes(`${sep}node_modules`) ||
+            targetDir.endsWith('.git');
+        if (forbidden) {
+            console.error(`create-ndigo-app: refusing to overwrite protected path: ${targetDir}`);
+            return 1;
+        }
+        // Remove only the files this scaffold owns. Dependencies, VCS metadata,
+        // and unrelated project files must survive an in-place scaffold.
+        for (const file of plan) {
+            rmSync(join(targetDir, file.destination), { force: true });
+        }
+    }
+    mkdirSync(targetDir, { recursive: true });
+
+    try {
         applyPlan(targetDir, plan);
     } catch (error) {
         console.error(`create-ndigo-app: ${(error as Error).message}`);

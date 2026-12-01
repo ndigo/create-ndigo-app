@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { existsSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -77,6 +77,21 @@ describe('create-ndigo-app scaffold', () => {
         const agents = readFileSync(join(targetDir, 'AGENTS.md'), 'utf8');
         expect(agents).toContain('ndigo ai init');
         expect(agents).not.toContain('ndigo ai:init');
+    });
+
+    test('--force replaces scaffold-owned files but preserves the rest of the project', async () => {
+        const targetDir = target('force');
+
+        mkdirSync(targetDir, { recursive: true });
+        writeFileSync(join(targetDir, 'keep.txt'), 'keep', 'utf8');
+        writeFileSync(join(targetDir, 'package.json'), '{"name":"old"}\n', 'utf8');
+
+        const code = await scaffold([targetDir, '--kind', 'node', '--name', 'scaffoldtest', '--yes', '--force']);
+        expect(code).toBe(0);
+
+        expect(readFileSync(join(targetDir, 'keep.txt'), 'utf8')).toBe('keep');
+        const manifest = JSON.parse(readFileSync(join(targetDir, 'package.json'), 'utf8'));
+        expect(manifest.name).toBe('scaffoldtest');
     });
 
     test('--local rewrites @ndigo/* deps to file: links', async () => {
