@@ -57,6 +57,7 @@ describe('create-ndigo-app scaffold', () => {
         expect(manifest.devDependencies).toHaveProperty('@types/node');
 
         expect(existsSync(join(targetDir, '.oxlintrc.json'))).toBe(true);
+        expect(existsSync(join(targetDir, 'pnpm-workspace.yaml'))).toBe(true);
         expect(manifest.scripts.lint).toBe('oxlint');
         expect(manifest.devDependencies).toHaveProperty('@ndigo/oxlint-plugin');
     });
@@ -83,6 +84,10 @@ describe('create-ndigo-app scaffold', () => {
         expect(manifest.devDependencies).toHaveProperty('@ndigo/oxlint-plugin');
         expect(manifest.devDependencies).toHaveProperty('@types/node');
         expect(manifest.devDependencies).toHaveProperty('jsdom');
+
+        const workspace = readFileSync(join(targetDir, 'pnpm-workspace.yaml'), 'utf8');
+        expect(workspace).toContain('allowBuilds');
+        expect(workspace).toContain("'@scarf/scarf': false");
 
         const vitest = await readFile(join(targetDir, 'vitest.config.ts'), 'utf8');
         expect(vitest).toContain('inline: [/@ndigo\\//]');
