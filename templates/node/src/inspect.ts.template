@@ -1,0 +1,31 @@
+/**
+ * Builds and prints the application manifest without binding a port —
+ * `ndigo inspect` fronts this script.
+ */
+import 'node:process';
+import { getLogger } from '@ndigo/log';
+import { inspectApplication } from '@ndigo/inspect';
+import { createNodeContext } from '@ndigo/platform-node';
+import { getErrorMessage } from '@ndigo/util';
+import { {{className}}Configuration } from './{{name}}-configuration';
+
+const logger = getLogger('{{name}}:inspect');
+
+async function main() {
+    // Build-only preset: the same assembly, environment, and config files as
+    // `start`, minus the server lifecycle and signal teardown. Routes and
+    // mappings derive from the context; job rows, when needed, come from an
+    // explicit structural source.
+    const context = await createNodeContext([{{className}}Configuration]);
+    try {
+        const manifest = inspectApplication({ context });
+        process.stdout.write(`${JSON.stringify(manifest, null, 2)}\n`);
+    } finally {
+        context.close();
+    }
+}
+
+main().catch((error) => {
+    logger.error(`inspect failed: ${getErrorMessage(error)}`);
+    process.exit(1);
+});

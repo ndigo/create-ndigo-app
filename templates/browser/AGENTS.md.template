@@ -3,7 +3,7 @@
 For the full agent context, skills, and tool wiring, run:
 
 ```bash
-ndigo ai:init
+ndigo ai init
 ```
 
 Until then, four rules: ESM only; camelCase TC39 decorators; register

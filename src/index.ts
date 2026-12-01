@@ -145,7 +145,7 @@ function printNextSteps(targetDir: string, kind: AppKind, agents: boolean, ui: b
     }
     console.log('  pnpm test');
     if (ui) console.log(`  ${UI_NEXT_STEP}`);
-    if (!agents) console.log('  ndigo ai:init   # add agent context (AGENTS.md + skills)');
+    if (!agents) console.log('  ndigo ai init   # add agent context (AGENTS.md + skills)');
 }
 
 /**
