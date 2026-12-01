@@ -4,12 +4,14 @@
   "description": "{{description}}",
   "type": "module",
   "private": true,
+  "packageManager": "pnpm@12.16.1",
   "scripts": {
     "lint": "oxlint",
     "start": "tsx src/index.ts",
     "inspect": "tsx src/inspect.ts",
     "dev": "tsx src/index.ts",
     "build": "tsc -b tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
   "author": "Jeff Rose <jeff_rose@outlook.com>",
@@ -27,6 +29,7 @@
     "@ndigo/cli": "~0.0.1",
     "@ndigo/oxlint-plugin": "~0.0.1",
     "@ndigo/test": "~0.0.1",
+    "@types/node": "^24.0.0",
     "esbuild": "^0.28.2",
     "oxlint": "^1.91.0",
     "tsx": "^4.23.13",

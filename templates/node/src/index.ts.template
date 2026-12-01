@@ -12,7 +12,9 @@ async function main() {
     // config files by default; the managed server is started before this
     // returns, and `app.port` is the port the socket actually bound (`PORT`
     // still wins over the app default).
-    const app = await createNodeApplication([{{className}}Configuration], { port: {{port}} });
+    const app = await createNodeApplication([{{className}}Configuration], {
+        port: Number(process.env.PORT ?? {{port}}),
+    });
 
     logger.info(`listening on http://127.0.0.1:${app.port}`);
 }

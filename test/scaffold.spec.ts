@@ -36,7 +36,10 @@ describe('create-ndigo-app scaffold', () => {
 
         const index = await readFile(join(targetDir, 'src', 'index.ts'), 'utf8');
         expect(index).toContain('createNodeApplication');
-        expect(index).toContain('port: 3000');
+        expect(index).toContain('process.env.PORT');
+
+        const vitest = await readFile(join(targetDir, 'vitest.config.ts'), 'utf8');
+        expect(vitest).toContain('inline: [/@ndigo\\//]');
 
         const inspect = await readFile(join(targetDir, 'src', 'inspect.ts'), 'utf8');
         expect(inspect).toContain('createNodeContext');
@@ -45,10 +48,13 @@ describe('create-ndigo-app scaffold', () => {
         const manifest = JSON.parse(readFileSync(join(targetDir, 'package.json'), 'utf8'));
         expect(manifest.private).toBe(true);
         expect(manifest.type).toBe('module');
+        expect(manifest.packageManager).toBe('pnpm@12.16.1');
         expect(manifest.dependencies).toHaveProperty('@ndigo/platform-node');
         expect(manifest.dependencies).toHaveProperty('@ndigo/inspect');
         expect(manifest.dependencies).not.toHaveProperty('@ndigo/boot');
         expect(manifest.scripts.inspect).toBe('tsx src/inspect.ts');
+        expect(manifest.scripts.typecheck).toBe('tsc --noEmit');
+        expect(manifest.devDependencies).toHaveProperty('@types/node');
 
         expect(existsSync(join(targetDir, '.oxlintrc.json'))).toBe(true);
         expect(manifest.scripts.lint).toBe('oxlint');
@@ -71,8 +77,15 @@ describe('create-ndigo-app scaffold', () => {
 
         const manifest = JSON.parse(readFileSync(join(targetDir, 'package.json'), 'utf8'));
         expect(existsSync(join(targetDir, '.oxlintrc.json'))).toBe(true);
+        expect(manifest.packageManager).toBe('pnpm@12.16.1');
         expect(manifest.scripts.lint).toBe('oxlint');
+        expect(manifest.scripts.typecheck).toBe('tsc --noEmit');
         expect(manifest.devDependencies).toHaveProperty('@ndigo/oxlint-plugin');
+        expect(manifest.devDependencies).toHaveProperty('@types/node');
+        expect(manifest.devDependencies).toHaveProperty('jsdom');
+
+        const vitest = await readFile(join(targetDir, 'vitest.config.ts'), 'utf8');
+        expect(vitest).toContain('inline: [/@ndigo\\//]');
 
         const agents = readFileSync(join(targetDir, 'AGENTS.md'), 'utf8');
         expect(agents).toContain('ndigo ai init');
