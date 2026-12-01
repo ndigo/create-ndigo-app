@@ -45,7 +45,7 @@ create-ndigo-app [dir] [--kind node|browser] [--name <slug>]
 - `--force` — overwrite a non-empty target directory.
 - `--agents` / `--no-agents` — write or omit the `AGENTS.md` bootstrap pointer
   (default on; `--yes` implies on). The pointer tells an agent to run
-  `ndigo ai:init` for the full, version-matched context.
+  `ndigo ai init` for the full, version-matched context.
 - `--ui` / `--no-ui` — write the Ndigo UI pointer (default off; `--yes` does not
   imply it). Browser kind only: `--ui` with `--kind node` is a usage error.
 

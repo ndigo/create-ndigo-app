@@ -29,6 +29,7 @@ describe('create-ndigo-app scaffold', () => {
         expect(code).toBe(0);
 
         expect(existsSync(join(targetDir, 'src', 'index.ts'))).toBe(true);
+        expect(existsSync(join(targetDir, 'src', 'inspect.ts'))).toBe(true);
         expect(existsSync(join(targetDir, 'src', 'scaffoldtest-configuration.ts'))).toBe(true);
         expect(existsSync(join(targetDir, 'src', 'scaffoldtest-controller.ts'))).toBe(true);
         expect(existsSync(join(targetDir, 'test', 'scaffoldtest.smoke.spec.ts'))).toBe(true);
@@ -37,11 +38,17 @@ describe('create-ndigo-app scaffold', () => {
         expect(index).toContain('createNodeApplication');
         expect(index).toContain('port: 3000');
 
+        const inspect = await readFile(join(targetDir, 'src', 'inspect.ts'), 'utf8');
+        expect(inspect).toContain('createNodeContext');
+        expect(inspect).toContain('inspectApplication');
+
         const manifest = JSON.parse(readFileSync(join(targetDir, 'package.json'), 'utf8'));
         expect(manifest.private).toBe(true);
         expect(manifest.type).toBe('module');
         expect(manifest.dependencies).toHaveProperty('@ndigo/platform-node');
+        expect(manifest.dependencies).toHaveProperty('@ndigo/inspect');
         expect(manifest.dependencies).not.toHaveProperty('@ndigo/boot');
+        expect(manifest.scripts.inspect).toBe('tsx src/inspect.ts');
 
         expect(existsSync(join(targetDir, '.oxlintrc.json'))).toBe(true);
         expect(manifest.scripts.lint).toBe('oxlint');
@@ -66,6 +73,10 @@ describe('create-ndigo-app scaffold', () => {
         expect(existsSync(join(targetDir, '.oxlintrc.json'))).toBe(true);
         expect(manifest.scripts.lint).toBe('oxlint');
         expect(manifest.devDependencies).toHaveProperty('@ndigo/oxlint-plugin');
+
+        const agents = readFileSync(join(targetDir, 'AGENTS.md'), 'utf8');
+        expect(agents).toContain('ndigo ai init');
+        expect(agents).not.toContain('ndigo ai:init');
     });
 
     test('--local rewrites @ndigo/* deps to file: links', async () => {
@@ -85,7 +96,8 @@ describe('create-ndigo-app scaffold', () => {
         expect(code).toBe(0);
 
         const agents = readFileSync(join(targetDir, 'AGENTS.md'), 'utf8');
-        expect(agents).toContain('ndigo ai:init');
+        expect(agents).toContain('ndigo ai init');
+        expect(agents).not.toContain('ndigo ai:init');
         expect(agents).toContain('ESM only');
     });
 
@@ -203,7 +215,7 @@ describe('create-ndigo-app scaffold', () => {
 
         const printed = log.mock.calls.flat().join('\n');
         expect(printed).toContain('ndigo ui add button input field');
-        expect(printed).toContain('ndigo ai:init');
+        expect(printed).toContain('ndigo ai init');
     });
 
     test('next steps omit the design-system line without --ui', async () => {

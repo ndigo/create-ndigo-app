@@ -7,6 +7,7 @@
   "scripts": {
     "lint": "oxlint",
     "start": "tsx src/index.ts",
+    "inspect": "tsx src/inspect.ts",
     "dev": "tsx src/index.ts",
     "build": "tsc -b tsconfig.build.json",
     "test": "vitest run"
@@ -16,6 +17,7 @@
   "dependencies": {
     "@ndigo/context": "~0.0.1",
     "@ndigo/dispatcher": "~0.0.1",
+    "@ndigo/inspect": "~0.0.1",
     "@ndigo/log": "~0.0.1",
     "@ndigo/platform-node": "~0.0.1",
     "@ndigo/util": "~0.0.1",
