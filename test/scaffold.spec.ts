@@ -37,6 +37,7 @@ describe('create-ndigo-app scaffold', () => {
         const index = await readFile(join(targetDir, 'src', 'index.ts'), 'utf8');
         expect(index).toContain('createNodeApplication');
         expect(index).toContain('process.env.PORT');
+        expect(index).toContain('getErrorChain');
 
         const vitest = await readFile(join(targetDir, 'vitest.config.ts'), 'utf8');
         expect(vitest).toContain('inline: [/@ndigo\\//]');
