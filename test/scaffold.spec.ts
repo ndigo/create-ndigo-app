@@ -36,6 +36,7 @@ describe('create-ndigo-app scaffold', () => {
         const index = await readFile(join(targetDir, 'src', 'index.ts'), 'utf8');
         expect(index).toContain('createNodeApplication');
         expect(index).toContain('port: 3000');
+        expect(index).toContain('getErrorChain');
 
         const manifest = JSON.parse(readFileSync(join(targetDir, 'package.json'), 'utf8'));
         expect(manifest.private).toBe(true);

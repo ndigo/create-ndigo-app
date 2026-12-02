@@ -2,7 +2,7 @@
  */
 import { createNodeApplication } from '@ndigo/platform-node';
 import { getLogger } from '@ndigo/log';
-import { getErrorMessage } from '@ndigo/util';
+import { getErrorChain } from '@ndigo/util';
 import { {{className}}Configuration } from './{{name}}-configuration';
 
 const logger = getLogger('{{name}}');
@@ -18,6 +18,6 @@ async function main() {
 }
 
 main().catch((error) => {
-    logger.error(`failed to start: ${getErrorMessage(error)}`);
+    logger.error(`failed to start: ${getErrorChain(error)}`);
     process.exit(1);
 });
