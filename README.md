@@ -8,16 +8,22 @@
 
 ## Installation
 
+`create-ndigo-app` is not published to npm yet (0.x). Run it from a checkout:
+
 ```bash
-npm create ndigo-app@latest
+git clone https://github.com/ndigo/create-ndigo-app
+cd create-ndigo-app
+pnpm install
+pnpm build:lib
 ```
 
-Prerequisites: Node.js ≥24 and pnpm ≥12.
+Prerequisites: Node.js ≥24 and pnpm ≥12. Once published, the entry point will
+be `npm create ndigo-app@latest`.
 
 ## Getting Started
 
 ```bash
-npm create ndigo-app@latest my-app
+node bin/create-ndigo-app.js my-app
 cd my-app
 pnpm install
 pnpm start        # node kind
